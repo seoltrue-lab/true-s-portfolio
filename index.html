@@ -364,7 +364,7 @@ function detail(i){
  return mini('works')+hero+
  '<section class="dhead"><div><h1>'+p.t+'</h1><div class="en">'+p.en+'</div></div>'+meta+ov+'</section>'+
  '<section class="seq">'+seq.map(function(s){if(s[0]&&s[0][0]==='@')return BLOCK[s[0].slice(1)](s);return s[0]?'<figure class="'+s[2]+(s[3]?' wcap':'')+'"><img src="'+IMG[s[0]]+'" alt="'+s[1]+'">'+(s[3]?'<figcaption><b>'+s[3]+'</b><p>'+s[4]+'</p></figcaption>':'')+'</figure>':B(s[1],s[2]);}).join('')+'</section>'+
- '<section class="credit"><dl class="meta"><dt>Client</dt><dd>'+p.c+'</dd><dt>Year</dt><dd>'+p.y+'</dd></dl></section>'+
+ 
  '<div class="pn"><a href="#/work/'+a+'"><small>Prev</small>← '+P[a].t+'</a><a href="#/work/'+b+'" style="text-align:right"><small>Next</small>'+P[b].t+' →</a></div>'+foot();
 }
 function about(){
