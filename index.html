@@ -291,6 +291,10 @@ footer .col span{color:#777}footer .col a+span{margin-top:10px}
 .cap b{font-size:clamp(16px,1.15vw,26px)}
 .cap span{font-size:clamp(13px,.8vw,18px);font-weight:400;color:#777}
 @media (max-width:600px){.cap span{font-size:12px}}
+
+/* detail head: overview sits under the title (left), info table on the right */
+.dhead .dl .ov{grid-column:auto;margin-top:clamp(40px,4vw,64px);max-width:34em}
+.dhead .meta{align-self:start;margin-top:12px}
 </style>
 </head>
 <body>
@@ -358,7 +362,7 @@ function detail(i){
  var meta='<dl class="meta"><dt>Client</dt><dd>'+p.c+'</dd><dt>Category</dt><dd>'+p.cat+'</dd><dt>Year</dt><dd>'+p.y+'</dd><dt>Process</dt><dd>'+p.w+'</dd></dl>';
  var ov=p.ov?'<p class="ov">'+p.ov+'</p>':B('개요 3~5줄 (어떤 작업이었는지, 무엇을 맡았는지)','ov');
  return mini('works')+hero+
- '<section class="dhead"><div><h1>'+p.t+'</h1><div class="en">'+p.en+'</div></div>'+meta+ov+'</section>'+
+ '<section class="dhead"><div class="dl"><h1>'+p.t+'</h1><div class="en">'+p.en+'</div>'+ov+'</div>'+meta+'</section>'+
  '<section class="seq">'+seq.map(function(s){if(s[0]&&s[0][0]==='@')return BLOCK[s[0].slice(1)](s);return s[0]?'<figure class="'+s[2]+(s[3]?' wcap':'')+'"><img src="'+IMG[s[0]]+'" alt="'+s[1]+'">'+(s[3]?'<figcaption><b>'+s[3]+'</b><p>'+s[4]+'</p></figcaption>':'')+'</figure>':B(s[1],s[2]);}).join('')+'</section>'+
  '<section class="credit"><dl class="meta"><dt>Client</dt><dd>'+p.c+'</dd><dt>Year</dt><dd>'+p.y+'</dd></dl></section>'+
  '<div class="pn"><a href="#/work/'+a+'"><small>Prev</small>← '+P[a].t+'</a><a href="#/work/'+b+'" style="text-align:right"><small>Next</small>'+P[b].t+' →</a></div>'+foot();
